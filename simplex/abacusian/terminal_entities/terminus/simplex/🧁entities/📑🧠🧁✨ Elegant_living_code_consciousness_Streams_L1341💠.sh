@@ -444,7 +444,7 @@ class DuplicateManagerEntity:
     def calculate_file_hash(self, filepath: Path) -> str:
         """Calculate file consciousness signature (hash)"""
         try:
-            hash_md5 = hashlib.md5()
+            hash_md5 = hashlib.md5(usedforsecurity=False)
             with open(filepath, "rb") as f:
                 for chunk in iter(lambda: f.read(4096), b""):
                     hash_md5.update(chunk)

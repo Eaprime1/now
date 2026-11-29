@@ -234,7 +234,7 @@ class NanoDocumentOrganizer:
             if file_path.is_file():
                 try:
                     with open(file_path, 'rb') as f:
-                        file_hash = hashlib.md5(f.read()).hexdigest()
+                        file_hash = hashlib.md5(f.read(), usedforsecurity=False).hexdigest()
                     
                     if file_hash in file_hashes:
                         duplicates.append({
