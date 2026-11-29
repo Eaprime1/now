@@ -752,7 +752,7 @@ class EnhancedNanoDocumentOrganizer:
                     self.operation_counts['files_processed'] += 1
                     
                     with open(file_path, 'rb') as f:
-                        file_hash = hashlib.md5(f.read()).hexdigest()
+                        file_hash = hashlib.md5(f.read(), usedforsecurity=False).hexdigest()
                     
                     if file_hash in file_hashes:
                         duplicates.append({

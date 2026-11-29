@@ -116,7 +116,7 @@ class CodeSphincterGatekeeper:
         print(f"📍 Routing target: {target_dir}")
         
         # Register entity
-        entity_id = hashlib.md5(entity_path.encode()).hexdigest()[:8]
+        entity_id = hashlib.md5(entity_path.encode(), usedforsecurity=False).hexdigest()[:8]
         self.entity_registry[entity_id] = {
             "path": entity_path,
             "brain_anchor": brain_anchor,
